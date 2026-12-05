@@ -8,7 +8,7 @@ Changes to this file go through a pull request so the history stays public.
 
 | Name | GitHub | Discipline | Term ends | Admin access |
 |---|---|---|---|---|
-| [Your Name] | @your-handle | [e.g. engineering] (founder, transitional) | [YYYY-MM] | GitHub org, DNS, VPS, Ghost, Workspace |
+| Stephen Sauceda | @stephensauceda | engineering (founder, transitional) | 2027-12 | GitHub org, DNS, VPS, Ghost, Workspace |
 
 <!-- Each member names their own discipline. See "Different disciplines" in GOVERNANCE.md. -->
 
@@ -16,7 +16,7 @@ Changes to this file go through a pull request so the history stays public.
 
 ## Founder transition
 
-Until a second member joins, the founder acts as the core team. Target for a 3-person core team: **[12 months from publishing, YYYY-MM]** or **5 active projects**, whichever comes first.
+Until a second member joins, the founder acts as the core team. Target for a 3-person core team: **2027-12** or **5 active projects**, whichever comes first.
 
 ## Past members
 
