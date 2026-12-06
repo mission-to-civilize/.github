@@ -1,0 +1,34 @@
+name: "Governance: daily proposal check"
+
+# Once a day, moves proposals whose 7-day comment period has ended
+# (with no open objection) to "ready for decision".
+# Logic lives in .github/scripts/governance/ (see the README there).
+
+on:
+  schedule:
+    - cron: "23 13 * * *" # 13:23 UTC (8:23 AM ET in winter, 9:23 AM in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  discussions: write
+  issues: write # creating labels in this repo
+
+concurrency:
+  group: governance-daily-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/scripts
+
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { run } = require('./.github/scripts/governance/daily.js');
+            await run({ github, context, core });

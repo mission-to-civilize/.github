@@ -1,0 +1,42 @@
+name: "Governance: proposal events"
+
+# Opens the comment period when a proposal is posted in Project Proposals,
+# and flags comments that start with "Objection:".
+# Logic lives in .github/scripts/governance/ (see the README there).
+
+on:
+  discussion:
+    types: [created, category_changed]
+  discussion_comment:
+    types: [created, edited]
+  workflow_dispatch:
+    inputs:
+      discussion_number:
+        description: "Discussion number to open as a proposal (for proposals posted before this workflow existed)"
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  discussions: write
+  issues: write # creating labels in this repo
+
+concurrency:
+  group: proposal-${{ github.event.discussion.number || inputs.discussion_number }}
+  cancel-in-progress: false
+
+jobs:
+  handle:
+    if: github.event_name == 'workflow_dispatch' || github.event.discussion.category.slug == 'project-proposals'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/scripts
+
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { run } = require('./.github/scripts/governance/on-event.js');
+            await run({ github, context, core });
