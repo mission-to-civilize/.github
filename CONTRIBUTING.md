@@ -30,6 +30,15 @@ The usual flow: an idea starts in **Discussions**. Once it's agreed, it becomes 
 
 Have an idea for something the collective should build? Post it in Discussions under **Project Proposals**: the problem, who it helps, what you'd build first, and who's helping. See [how projects work](https://github.com/mission-to-civilize/.github/blob/main/GOVERNANCE.md#projects) in the governance document.
 
+**What happens next:**
+
+1. **The comment period opens.** A bot adds the `open for comments` label and posts the date the 7-day comment period ends.
+2. **Anyone can comment.** Questions, suggestions and offers to help are all welcome.
+3. **Raising an objection.** If you have a concern that should stop or change the proposal, start your comment with `Objection:` and explain it. The bot adds the `objection` label and replies once to say your objection will get a public response. The proposal won't move to a decision while the label is on. A maintainer or core team member removes it once the concern has been answered or resolved.
+4. **Ready for decision.** After 7 days, if there are no open objections, the bot swaps `open for comments` for `ready for decision`. The core team then posts the outcome in the discussion and explains any rejection.
+
+The bot only keeps the clock and the labels. People make every decision.
+
 ## Making a change
 
 **Small fixes** (a typo, a broken link, an obvious bug) can go straight to a pull request. **Bigger changes** should start as an issue or discussion first, so nobody spends a weekend on something that won't be accepted.
